@@ -55,14 +55,16 @@ int	render_game(t_game *game)
 
 int	game_loop(t_game *game)
 {
-	static int	counter = 0;
+	struct timeval	tv;
+	long			now_ms;
 
 	if (game->game_over)
 		return (0);
-	counter++;
-	if (counter < 3000)
+	gettimeofday(&tv, NULL);
+	now_ms = tv.tv_sec * 1000L + tv.tv_usec / 1000L;
+	if (now_ms - game->last_tick_ms < FRAME_MS)
 		return (0);
-	counter = 0;
+	game->last_tick_ms = now_ms;
 	update_animation(game);
 	update_enemies(game);
 	if (check_enemy_collision(game))
@@ -76,20 +78,24 @@ int	game_loop(t_game *game)
 	return (0);
 }
 
+static void	draw_counter(t_game *game, char *label, int value, int y)
+{
+	char	*num;
+	char	*text;
+
+	num = ft_itoa(value);
+	if (!num)
+		return ;
+	text = ft_strjoin(label, num);
+	free(num);
+	if (!text)
+		return ;
+	mlx_string_put(game->mlx, game->win, 10, y, 0xFFFFFF, text);
+	free(text);
+}
+
 void	render_ui(t_game *game)
 {
-	char	*moves_str;
-	char	*collect_str;
-	char	*temp;
-
-	moves_str = ft_itoa(game->moves);
-	collect_str = ft_itoa(game->collected);
-	temp = ft_strjoin("Moves: ", moves_str);
-	mlx_string_put(game->mlx, game->win, 10, 20, 0xFFFFFF, temp);
-	free(temp);
-	free(moves_str);
-	temp = ft_strjoin("Collected: ", collect_str);
-	mlx_string_put(game->mlx, game->win, 10, 40, 0xFFFFFF, temp);
-	free(temp);
-	free(collect_str);
+	draw_counter(game, "Moves: ", game->moves, 20);
+	draw_counter(game, "Collected: ", game->collected, 40);
 }

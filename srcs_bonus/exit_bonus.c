@@ -21,14 +21,7 @@ int	close_game(t_game *game)
 
 int	close_window(t_game *game)
 {
-	if (game->win)
-		mlx_destroy_window(game->mlx, game->win);
-	if (game->mlx)
-		mlx_destroy_display(game->mlx);
-	free_enemies(game);
-	free_map(game->map);
-	exit(0);
-	return (0);
+	return (close_game(game));
 }
 
 void	error_exit(char *message)

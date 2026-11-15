@@ -7,7 +7,7 @@ NAME        = so_long
 BONUS_NAME  = so_long_bonus
 
 # ----------------- COMPILADOR E FLAGS -----------------
-CC          = gcc
+CC          = cc
 CFLAGS      = -Wall -Wextra -Werror -g
 LDFLAGS     = -no-pie
 INCLUDES    = -Iincludes -I$(MLX_DIR) -I$(LIBFT_DIR)/include
@@ -84,13 +84,13 @@ $(BONUS_NAME): $(LIBFT) $(MLX) $(BONUS_OBJS)
 	@echo "$(GREEN)✓ SUCCESS: $(BONUS_NAME) created$(RESET)"
 
 # ----------------- COMPILAÇÃO DE OBJETOS (MANDATORY) -----------------
-$(OBJ_DIR)/%.o: $(SRCS_DIR)/%.c
+$(OBJ_DIR)/%.o: $(SRCS_DIR)/%.c includes/so_long.h
 	@mkdir -p $(OBJ_DIR)
 	@echo "$(YELLOW)Compiling $<...$(RESET)"
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 # ----------------- COMPILAÇÃO DE OBJETOS (BONUS) -----------------
-$(BONUS_OBJ_DIR)/%.o: $(BONUS_DIR)/%.c
+$(BONUS_OBJ_DIR)/%.o: $(BONUS_DIR)/%.c includes/so_long_bonus.h
 	@mkdir -p $(BONUS_OBJ_DIR)
 	@echo "$(YELLOW)Compiling $<...$(RESET)"
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
@@ -103,7 +103,8 @@ $(LIBFT):
 
 $(MLX):
 	@echo "$(YELLOW)Building minilibx...$(RESET)"
-	@$(MAKE) -C $(MLX_DIR) --no-print-directory 2>/dev/null || true
+	@$(MAKE) -C $(MLX_DIR) CC="$(CC) -std=gnu17" --no-print-directory 2>/dev/null || true
+	@test -f $(MLX)
 	@echo "$(GREEN)✓ minilibx compiled$(RESET)"
 
 # ==================================================================================

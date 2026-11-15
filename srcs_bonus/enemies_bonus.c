@@ -14,24 +14,18 @@
 void	add_enemy(t_game *game, int x, int y)
 {
 	t_enemy	*new_enemy;
-	t_enemy	*current;
 
 	new_enemy = malloc(sizeof(t_enemy));
 	if (!new_enemy)
-		return ;
+	{
+		free_game(game);
+		error_exit("Failed to allocate enemy.");
+	}
 	new_enemy->x = x;
 	new_enemy->y = y;
 	new_enemy->direction = 1;
-	new_enemy->next = NULL;
-	if (!game->enemies)
-		game->enemies = new_enemy;
-	else
-	{
-		current = game->enemies;
-		while (current->next)
-			current = current->next;
-		current->next = new_enemy;
-	}
+	new_enemy->next = game->enemies;
+	game->enemies = new_enemy;
 	game->enemy_count++;
 }
 
@@ -74,13 +68,12 @@ void	move_enemy(t_game *game, t_enemy *enemy)
 
 void	update_enemies(t_game *game)
 {
-	static int	counter = 0;
-	t_enemy		*enemy;
+	t_enemy	*enemy;
 
-	counter++;
-	if (counter < ENEMY_SPEED)
+	game->enemy_counter++;
+	if (game->enemy_counter < ENEMY_SPEED)
 		return ;
-	counter = 0;
+	game->enemy_counter = 0;
 	enemy = game->enemies;
 	while (enemy)
 	{

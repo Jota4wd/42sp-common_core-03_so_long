@@ -68,5 +68,11 @@ static void	move_player(t_game *game, int dx, int dy)
 	game->player_y = new_y;
 	game->moves++;
 	ft_printf("Moves: %d\n", game->moves);
+	if (check_enemy_collision(game))
+	{
+		ft_printf("\n💀 GAME OVER! You were caught by an enemy!\n");
+		game->game_over = 1;
+		close_game(game);
+	}
 	render_game(game);
 }

@@ -39,11 +39,12 @@
 # define SPRITE_ENEMY 5
 # define TOTAL_SPRITES 6
 
-# define ANIMATION_SPEED 15
+# define ANIMATION_SPEED 4
 # define PLAYER_FRAMES 4
 
 # define ENEMY_CHAR 'X'
-# define ENEMY_SPEED 100
+# define ENEMY_SPEED 6
+# define FRAME_MS 50
 
 typedef struct s_img
 {
@@ -82,7 +83,9 @@ typedef struct s_game
 	int			frame_counter;
 	t_enemy		*enemies;
 	int			enemy_count;
+	int			enemy_counter;
 	int			game_over;
+	long		last_tick_ms;
 }	t_game;
 
 void		read_map(t_game *game, char *map_path);
@@ -91,7 +94,7 @@ void		check_path(t_game *game);
 void		check_retangularity(t_game *game);
 void		check_walls(t_game *game);
 void		check_components(t_game *game);
-void		count_and_locate(t_game *game, int i, int j);
+void		count_and_locate(t_game *game, int i, int j, int *counts);
 char		**copy_map(char **map, int height);
 void		free_map(char **map);
 void		init_game(t_game *game);

@@ -19,7 +19,6 @@ int	render_game(t_game *game)
 	int	x;
 	int	y;
 
-	mlx_clear_window(game->mlx, game->win);
 	y = 0;
 	while (y < game->map_height)
 	{
@@ -35,6 +34,14 @@ int	render_game(t_game *game)
 		game->sprites[SPRITE_PLAYER].img,
 		game->player_x * TILE_SIZE, game->player_y * TILE_SIZE);
 	return (0);
+}
+
+void	render_move(t_game *game, int old_x, int old_y)
+{
+	render_tile(game, old_x, old_y);
+	mlx_put_image_to_window(game->mlx, game->win,
+		game->sprites[SPRITE_PLAYER].img,
+		game->player_x * TILE_SIZE, game->player_y * TILE_SIZE);
 }
 
 static void	render_tile(t_game *game, int x, int y)

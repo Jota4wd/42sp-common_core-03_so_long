@@ -21,10 +21,9 @@ int	main(int argc, char **argv)
 	if (argc != 2)
 	{
 		if (argc < 2)
-			error_exit("Error\nMissing map argument. Usage:"
-				" ./so_long <map.ber>");
+			error_exit("Missing map argument. Usage: ./so_long <map.ber>");
 		else
-			error_exit("Error\nToo many arguments provided. Usage:"
+			error_exit("Too many arguments provided. Usage:"
 				" ./so_long <map.ber>");
 	}
 	check_extension(argv[1]);
@@ -41,7 +40,7 @@ static void	check_extension(char *map_path)
 
 	len = ft_strlen(map_path);
 	if (len < 4)
-		error_exit("Error\nMap file name is too short.");
+		error_exit("Map file name is too short.");
 	if (ft_strncmp(map_path + len - 4, ".ber", 4) != 0)
-		error_exit("Error\nMap file must have the .ber extension.");
+		error_exit("Map file must have the .ber extension.");
 }

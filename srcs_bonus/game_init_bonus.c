@@ -51,16 +51,23 @@ static void	init_mlx(t_game *game)
 
 static void	setup_game_state(t_game *game)
 {
+	struct timeval	tv;
+
 	game->moves = 0;
 	game->collected = 0;
 	game->current_frame = 0;
 	game->frame_counter = 0;
+	game->enemy_counter = 0;
 	game->game_over = 0;
+	gettimeofday(&tv, NULL);
+	game->last_tick_ms = tv.tv_sec * 1000L + tv.tv_usec / 1000L;
 }
 
 static void	setup_hooks(t_game *game)
 {
-	mlx_hook(game->win, 17, 0, close_window, game);
-	mlx_key_hook(game->win, handle_keypress, game);
-	mlx_loop_hook(game->mlx, game_loop, game);
+	mlx_hook(game->win, 17, 0, (int (*)(void))(void *)close_window, game);
+	mlx_hook(game->win, 12, 1L << 15, (int (*)(void))(void *)render_game,
+		game);
+	mlx_key_hook(game->win, (int (*)(void))(void *)handle_keypress, game);
+	mlx_loop_hook(game->mlx, (int (*)(void))(void *)game_loop, game);
 }

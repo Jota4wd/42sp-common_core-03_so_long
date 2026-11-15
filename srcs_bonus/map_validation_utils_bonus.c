@@ -12,8 +12,6 @@
 
 #include "so_long_bonus.h"
 
-static void	validate_component_counts(t_game *game, int p_count, int e_count);
-
 void	check_retangularity(t_game *game)
 {
 	int	i;
@@ -60,19 +58,16 @@ void	check_walls(t_game *game)
 	}
 }
 
-void	count_and_locate(t_game *game, int i, int j)
+void	count_and_locate(t_game *game, int i, int j, int *counts)
 {
-	static int	p_count = 0;
-	static int	e_count = 0;
-
 	if (game->map[i][j] == 'P')
 	{
-		p_count++;
+		counts[0]++;
 		game->player_x = j;
 		game->player_y = i;
 	}
 	else if (game->map[i][j] == 'E')
-		e_count++;
+		counts[1]++;
 	else if (game->map[i][j] == 'C')
 		game->collectibles++;
 	else if (game->map[i][j] != '0' && game->map[i][j] != '1'
@@ -80,17 +75,5 @@ void	count_and_locate(t_game *game, int i, int j)
 	{
 		free_map(game->map);
 		error_exit("Map contains an invalid character.");
-	}
-	if (i == game->map_height - 1 && j == game->map_width - 1)
-		validate_component_counts(game, p_count, e_count);
-}
-
-static void	validate_component_counts(t_game *game, int p_count, int e_count)
-{
-	if (p_count != 1 || e_count != 1 || game->collectibles < 1)
-	{
-		free_map(game->map);
-		error_exit("Map must contain exactly 1 'P', 1 'E', "
-			"and at least 1 'C'.");
 	}
 }

@@ -12,29 +12,38 @@
 
 #include "so_long_bonus.h"
 
-void	free_game(t_game *game)
+static void	destroy_sprites(t_game *game)
 {
 	int	i;
 
+	i = 0;
+	while (i < TOTAL_SPRITES)
+	{
+		if (game->sprites[i].img)
+			mlx_destroy_image(game->mlx, game->sprites[i].img);
+		i++;
+	}
+	i = 0;
+	while (i < PLAYER_FRAMES)
+	{
+		if (game->player_frames[i].img)
+			mlx_destroy_image(game->mlx, game->player_frames[i].img);
+		i++;
+	}
+}
+
+void	free_game(t_game *game)
+{
 	if (game->mlx)
 	{
-		i = 0;
-		while (i < TOTAL_SPRITES)
-		{
-			if (game->sprites[i].img)
-				mlx_destroy_image(game->mlx, game->sprites[i].img);
-			i++;
-		}
-		i = 0;
-		while (i < PLAYER_FRAMES)
-		{
-			if (game->player_frames[i].img)
-				mlx_destroy_image(game->mlx, game->player_frames[i].img);
-			i++;
-		}
+		destroy_sprites(game);
 		if (game->win)
 			mlx_destroy_window(game->mlx, game->win);
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
+		game->mlx = NULL;
 	}
 	free_enemies(game);
 	free_map(game->map);
+	game->map = NULL;
 }

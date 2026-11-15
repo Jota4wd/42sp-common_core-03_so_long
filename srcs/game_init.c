@@ -14,6 +14,7 @@
 
 static void	load_sprite_or_exit(t_game *game, void **img_ptr, char *path);
 static void	load_sprites(t_game *game);
+static void	setup_hooks(t_game *game);
 
 void	init_game(t_game *game)
 {
@@ -24,7 +25,7 @@ void	init_game(t_game *game)
 	if (!game->mlx)
 	{
 		free_map(game->map);
-		error_exit("Error: Failed to initialize MLX.");
+		error_exit("Failed to initialize MLX.");
 	}
 	win_width = game->map_width * TILE_SIZE;
 	win_height = game->map_height * TILE_SIZE;
@@ -32,16 +33,22 @@ void	init_game(t_game *game)
 	if (!game->win)
 	{
 		free_game(game);
-		error_exit("Error: Failed to create window.");
+		error_exit("Failed to create window.");
 	}
 	load_sprites(game);
 	game->moves = 0;
 	game->collected = 0;
 	render_game(game);
-	mlx_hook(game->win, 17, 0, close_window, game);
-	mlx_key_hook(game->win, handle_keypress, game);
-	mlx_loop_hook(game->mlx, render_game, game);
+	setup_hooks(game);
 	mlx_loop(game->mlx);
+}
+
+static void	setup_hooks(t_game *game)
+{
+	mlx_hook(game->win, 17, 0, (int (*)(void))(void *)close_window, game);
+	mlx_hook(game->win, 12, 1L << 15, (int (*)(void))(void *)render_game,
+		game);
+	mlx_key_hook(game->win, (int (*)(void))(void *)handle_keypress, game);
 }
 
 static void	load_sprite_or_exit(t_game *game, void **img_ptr, char *path)
@@ -53,7 +60,7 @@ static void	load_sprite_or_exit(t_game *game, void **img_ptr, char *path)
 	if (!(*img_ptr))
 	{
 		free_game(game);
-		error_exit("Error: Failed to load texture: Check XPM path or file.");
+		error_exit("Failed to load texture: Check XPM path or file.");
 	}
 }
 

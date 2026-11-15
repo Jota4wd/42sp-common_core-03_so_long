@@ -50,12 +50,16 @@ static void	handle_collectible_tile(t_game *game, int x, int y)
 
 static void	move_player(t_game *game, int dx, int dy)
 {
+	int		old_x;
+	int		old_y;
 	int		new_x;
 	int		new_y;
 	char	target_tile;
 
-	new_x = game->player_x + dx;
-	new_y = game->player_y + dy;
+	old_x = game->player_x;
+	old_y = game->player_y;
+	new_x = old_x + dx;
+	new_y = old_y + dy;
 	target_tile = game->map[new_y][new_x];
 	if (target_tile == '1')
 		return ;
@@ -67,5 +71,5 @@ static void	move_player(t_game *game, int dx, int dy)
 	game->player_y = new_y;
 	game->moves++;
 	ft_printf("Moves: %d\n", game->moves);
-	render_game(game);
+	render_move(game, old_x, old_y);
 }

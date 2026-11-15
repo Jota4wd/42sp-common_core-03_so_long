@@ -1,26 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_count_digits.c                                  :+:      :+:    :+:   */
+/*   ft_isalnum.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jose-cad <jose-cad@42sp.org.br>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/12 10:35:47 by jose-cad          #+#    #+#             */
-/*   Updated: 2025/08/12 10:35:52 by jose-cad         ###   ########.fr       */
+/*   Created: 2025/09/04 10:52:57 by jose-cad          #+#    #+#             */
+/*   Updated: 2025/09/04 10:58:02 by jose-cad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	count_digits(unsigned int nbr, size_t base_len)
+int	ft_isalnum_or_underscore(char c)
 {
-	size_t	count;
-
-	count = 1;
-	while (nbr >= base_len)
-	{
-		nbr /= base_len;
-		count++;
-	}
-	return (count);
+	return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
+		|| (c >= '0' && c <= '9') || c == '_');
 }

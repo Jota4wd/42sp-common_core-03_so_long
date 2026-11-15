@@ -70,8 +70,12 @@ void	free_game(t_game *game)
 		}
 		if (game->win)
 			mlx_destroy_window(game->mlx, game->win);
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
+		game->mlx = NULL;
 	}
 	free_map(game->map);
+	game->map = NULL;
 }
 
 int	close_game(t_game *game)
@@ -83,10 +87,5 @@ int	close_game(t_game *game)
 
 int	close_window(t_game *game)
 {
-	if (game->win)
-		mlx_destroy_window(game->mlx, game->win);
-	if (game->mlx)
-		mlx_destroy_display(game->mlx);
-	exit(0);
-	return (0);
+	return (close_game(game));
 }
